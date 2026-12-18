@@ -2,308 +2,105 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YappBlog – Project Timeline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Yapblog: project notes, wrong turns, small wins, and thoughts from while the work is still happening." />
+  <meta name="theme-color" content="#faf0e6" />
+  <title>Yapblog — Akash Vadakkeveetil</title>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <style>
-    :root {
-      --primary: #007bff;
-      --bg: #f9e6d0;
-      --entry-bg: #f6d4b1;
-      --text: #3d3d3d;
-    }
-
-    @font-face {
-      font-family: "public-pixel";
-      src: url("fonts/public-pixel.woff");
-    }
-
-    @font-face {
-      font-family: "chill";
-      src: url("fonts/chill.woff");
-    }
-
-    body {
-      font-family: "chill", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 30px;
-      text-align: center;
-    }
-
-    h1 {
-      font-family: "public-pixel", sans-serif;
-      font-size: 3rem;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-
-    p.intro {
-      font-size: 1.2rem;
-      max-width: 700px;
-      margin: 0 auto 30px;
-      color: #5a5a5a;
-    }
-
-    .input-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 25px;
-      margin-bottom: 40px;
-      width: 100%;
-    }
-
-    textarea {
-      width: 100%;
-      max-width: 800px;
-      height: 150px; /* much bigger input area */
-      padding: 15px;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      font-size: 16px;
-      font-family: "chill", sans-serif;
-      background: var(--entry-bg);
-      color: var(--text);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      resize: vertical;
-    }
-
-    button {
-      margin-top: 15px;
-      padding: 10px 25px;
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-      font-family: "chill", sans-serif;
-      transition: all 0.2s ease-in-out;
-    }
-
-    button:hover {
-      background-color: #0056b3;
-      transform: translateY(-2px);
-    }
-
-    .timeline {
-      position: relative;
-      margin-top: 30px;
-      padding: 20px;
-      max-width: 900px;
-      width: 100%;
-      margin-inline: auto;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: var(--primary);
-      transform: translateX(-50%);
-      opacity: 0.5;
-    }
-
-    .entry {
-      position: relative;
-      background: var(--entry-bg);
-      color: var(--text);
-      padding: 20px;
-      margin: 15px 0;
-      border-radius: 12px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      width: 45%;
-      text-align: left;
-      border-left: 3px solid var(--primary);
-      font-family: "public-pixel", sans-serif;
-      transition: transform 0.2s ease;
-    }
-
-    .entry:hover {
-      transform: scale(1.02);
-    }
-
-    .entry:nth-child(odd) {
-      align-self: flex-start;
-      margin-right: auto;
-    }
-
-    .entry:nth-child(even) {
-      align-self: flex-end;
-      margin-left: auto;
-    }
-
-    .entry::before {
-      content: "";
-      position: absolute;
-      left: -12px;
-      top: 12px;
-      width: 10px;
-      height: 10px;
-      background: var(--primary);
-      border-radius: 50%;
-    }
-
-    @media (max-width: 768px) {
-      .timeline::before {
-        left: 20px;
-      }
-      .entry {
-        width: 90%;
-      }
-      .entry::before {
-        left: -8px;
-      }
-      textarea {
-        height: 120px;
-      }
-    }
+    @font-face { font-family: public-pixel; src: url("fonts/public-pixel.woff"); }
+    @font-face { font-family: chill; src: url("fonts/chill.woff"); }
+    :root { --ink: #525252; --paper: #faf0e6; --accent: #f6d4b1; --muted: #777; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 chill, sans-serif; }
+    a { color: inherit; }
+    .topbar { max-width: 980px; margin: auto; padding: 24px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font: 16px public-pixel, monospace; text-decoration: none; }
+    .page-links { display: flex; gap: 10px; }
+    .back { padding: 7px 14px; border: 1px dashed var(--ink); box-shadow: 4px 4px 0 #52525230; text-decoration: none; }
+    .back:hover { background: var(--accent); }
+    header.intro { max-width: 760px; margin: 62px auto 46px; padding: 0 22px; }
+    .eyebrow { margin: 0 0 12px; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--muted); }
+    h1 { margin: 0; font: clamp(2.3rem, 8vw, 4.2rem)/1.15 public-pixel, monospace; letter-spacing: -.06em; }
+    .intro-copy { max-width: 620px; margin: 20px 0 0; font-size: 1.12rem; }
+    .intro-copy strong { background: linear-gradient(transparent 58%, var(--accent) 58%); }
+    .note { margin-top: 18px; font-size: .9rem; color: var(--muted); }
+    main { max-width: 760px; margin: 0 auto; padding: 0 22px 70px; }
+    .section-heading { display: flex; align-items: baseline; gap: 12px; margin: 0 0 24px; font: 17px public-pixel, monospace; }
+    .section-heading span { font: 14px chill, sans-serif; color: var(--muted); }
+    .project { margin: 0 0 48px; }
+    .project-title { margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px dashed #52525260; font: 14px public-pixel, monospace; text-transform: uppercase; letter-spacing: .04em; }
+    .entry { position: relative; margin: 0 0 18px 8px; padding: 18px 22px 20px; background: #fffaf4; border: 1px solid #52525225; border-left: 3px solid var(--accent); box-shadow: 5px 5px 0 #52525218; }
+    .entry::before { content: ""; position: absolute; width: 9px; height: 9px; left: -9px; top: 24px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); }
+    .entry time { display: block; margin-bottom: 10px; color: var(--muted); font-size: .78rem; }
+    .entry-body > :first-child { margin-top: 0; }
+    .entry-body > :last-child { margin-bottom: 0; }
+    .entry-body p { margin: 10px 0; }
+    .entry-body pre { overflow-x: auto; padding: 12px; background: #f3e9df; font-size: .85rem; }
+    .entry-body code { font-family: Consolas, monospace; font-size: .9em; }
+    .empty, .error { padding: 18px; border: 1px dashed #52525270; }
+    footer { padding: 28px 22px 40px; text-align: center; color: var(--muted); font-size: .8rem; }
+    @media (max-width: 520px) { body { font-size: 16px; } header.intro { margin-top: 38px; } .entry { padding: 15px 16px; } }
   </style>
+  <link rel="stylesheet" href="site-theme.css" />
 </head>
 <body>
-  <h1>📝 YappBlog</h1>
-  <p class="intro">
-    A minimal project log where you can instantly jot down your daily thoughts,
-    updates, and milestones — all saved directly to your Markdown file.
-  </p>
-
-  <button onclick="selectFile()" aria-label="Select Markdown File">
-    📂 Select Markdown File
-  </button>
-
-  <div class="input-container">
-    <textarea id="new-entry" placeholder="Type your update here..."></textarea>
-    <button onclick="addEntry()" aria-label="Add Entry">➕ Add Entry</button>
-    <button onclick="deleteLastEntry()">🗑 Delete Last Entry</button>
-  </div>
-
-  <div class="timeline" id="blog-content">
-    📌 Select a file to load updates...
-  </div>
-
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="brand" href="index.html">AKASH.</a>
+    <div class="page-links">
+      <a class="back" href="blogs-hub.html">← All blogs</a>
+      <a class="back" href="index.html">Home</a>
+    </div>
+  </nav>
+  <header class="intro">
+    <p class="eyebrow">A project notebook · work in progress</p>
+    <h1>Yapblog<span aria-hidden="true">.</span></h1>
+    <p class="intro-copy"><strong>Thinking out loud while I build.</strong> The wrong turns, little decisions, things I had to look up, and the moments when something finally clicks. These are notes from the middle of the work, before they become a polished write-up.</p>
+    <p class="note">Unfiltered project notes, lightly tidied for readability.</p>
+  </header>
+  <main>
+    <h2 class="section-heading">Recent notes <span id="entry-count"></span></h2>
+    <div id="journal" aria-live="polite"><p class="empty">Loading the notebook…</p></div>
+  </main>
+  <footer>Made while figuring it out · <a href="index.html">Akash Vadakkeveetil</a></footer>
   <script>
-    let fileHandle = null;
+    const journals = [
+      { name: "Mediport", file: "BlogFiles/mediport.md" },
+      { name: "Personal website", file: "BlogFiles/Heisei.md" }
+    ];
+    const timestampPattern = /^\*\*\[(.+?)\]\*\*\s*/;
 
-    async function selectFile() {
-      if (!window.showOpenFilePicker) {
-        alert(
-          "Your browser does not support the File System Access API. Please use Chrome or Edge."
-        );
-        return;
-      }
-      try {
-        [fileHandle] = await window.showOpenFilePicker({
-          types: [
-            {
-              description: "Markdown Files",
-              accept: { "text/markdown": [".md"] },
-            },
-          ],
-          multiple: false,
-        });
-        console.log("✅ File selected:", fileHandle.name);
-        await loadBlog();
-      } catch (error) {
-        console.error("❌ File selection error:", error);
-      }
-    }
-
-    async function loadBlog() {
-      try {
-        if (!fileHandle) {
-          console.warn("⚠️ No file selected yet.");
-          return;
-        }
-        const file = await fileHandle.getFile();
-        const text = await file.text();
-        displayMarkdownAsTimeline(text);
-      } catch (error) {
-        console.error("❌ Error loading file:", error);
-      }
-    }
-
-    async function addEntry() {
-      if (!fileHandle) {
-        alert("Please select a Markdown file first!");
-        return;
-      }
-      const inputField = document.getElementById("new-entry");
-      const newEntry = inputField.value.trim();
-      if (newEntry === "") return;
-      const timestamp = new Date().toLocaleString();
-      const formattedEntry = `**[${timestamp}]**\n${newEntry}\n\n`;
-      try {
-        const writable = await fileHandle.createWritable();
-        const file = await fileHandle.getFile();
-        const existingText = await file.text();
-        await writable.write(formattedEntry + existingText);
-        await writable.close();
-        console.log("✅ New entry added at the TOP.");
-        inputField.value = "";
-        const timelineContainer = document.getElementById("blog-content");
-        const newEntryHTML = `<div class="entry">${marked.parse(
-          formattedEntry
-        )}</div>`;
-        timelineContainer.insertAdjacentHTML("afterbegin", newEntryHTML);
-      } catch (error) {
-        console.error("❌ Error writing to file:", error);
-      }
-    }
-
-    async function deleteLastEntry() {
-    if (!fileHandle) {
-        alert("Please select a Markdown file first!");
-        return;
-    }
-
-    try {
-        const file = await fileHandle.getFile();
-        const text = await file.text();
-
-        // Split entries by double newlines
-        let entries = text.trim().split("\n\n");
-        if (entries.length === 0) {
-            alert("No entries to delete!");
-            return;
-        }
-
-        // Remove the first entry if newest is at top
-        entries.shift(); // or entries.pop() if newest is at bottom
-
-        // Write back the remaining entries
-        const writable = await fileHandle.createWritable();
-        await writable.write(entries.join("\n\n") + "\n\n");
-        await writable.close();
-
-        // Reload timeline
-        await loadBlog();
-
-        console.log("✅ Last entry deleted.");
-    } catch (error) {
-        console.error("❌ Error deleting entry:", error);
-    }
-}
-
-
-    function displayMarkdownAsTimeline(mdContent) {
-      const timelineContainer = document.getElementById("blog-content");
-      timelineContainer.innerHTML = "";
-      const entries = mdContent
-        .trim()
-        .split("\n\n")
-        .filter((e) => e.trim() !== "");
-      entries.forEach((entry) => {
-        timelineContainer.insertAdjacentHTML(
-          "beforeend",
-          `<div class="entry">${marked.parse(entry)}</div>`
-        );
+    function parseEntries(markdown) {
+      const chunks = markdown.trim().split(/(?=^\*\*\[)/m).map(part => part.trim()).filter(Boolean);
+      return chunks.map(chunk => {
+        const match = chunk.match(timestampPattern);
+        return { date: match ? match[1] : "A note from the work", body: match ? chunk.slice(match[0].length).trim() : chunk };
       });
     }
+
+    async function loadJournal() {
+      const root = document.getElementById("journal");
+      let total = 0;
+      const sections = await Promise.all(journals.map(async journal => {
+        try {
+          const response = await fetch(journal.file);
+          if (!response.ok) throw new Error("Could not load notes");
+          const entries = parseEntries(await response.text());
+          total += entries.length;
+          return `<section class="project"><h3 class="project-title">${journal.name}</h3>${entries.map(entry => {
+            const html = DOMPurify.sanitize(marked.parse(entry.body));
+            return `<article class="entry"><time>${journal.name} · ${entry.date}</time><div class="entry-body">${html}</div></article>`;
+          }).join("")}</section>`;
+        } catch (error) {
+          return `<section class="project"><h3 class="project-title">${journal.name}</h3><p class="error">Notes are temporarily unavailable.</p></section>`;
+        }
+      }));
+      root.innerHTML = sections.join("") || '<p class="empty">No notes yet. The notebook is just getting started.</p>';
+      document.getElementById("entry-count").textContent = total ? `· ${total} entries` : "";
+    }
+
+    loadJournal();
   </script>
 </body>
 </html>

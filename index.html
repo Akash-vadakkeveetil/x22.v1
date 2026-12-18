@@ -70,7 +70,7 @@ html,
 body {
   overflow-x: hidden;
   /* background-color: #f6d4b1; */
-  background-color: linear-gradient(to right, #ffffff 0%, #ffffff 100%);
+  background-color: #faf0e6;
   font-family: "chill", sans-serif;
   font-size: 18px;
   -webkit-text-size-adjust: 100%;
@@ -730,6 +730,7 @@ html[data-scroll="true"] #tip-scroll {
   z-index: 2;
 }
     </style>
+    <link rel="stylesheet" href="site-theme.css">
 </head>
 <body>
   
@@ -762,7 +763,7 @@ html[data-scroll="true"] #tip-scroll {
                </li>
 
                <li class="nav__item">
-                  <a href="YappBlog.html" class="nav__link">
+                  <a href="blogs-hub.html" class="nav__link">
                      <i class="ri-arrow-right-up-line"></i>
                      <span>Blogs</span>
                   </a>
@@ -836,23 +837,21 @@ html[data-scroll="true"] #tip-scroll {
 
 .nav__close i {
   font-size: 1.25rem;
-  transition: transform 0.3s ease, color 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .nav__close:hover {
-  transform: scale(1.05);
-  box-shadow: 8px 8px 0px rgba(250, 240, 230, 0.85); /* stronger white glow */
-  border-color: #000; /* even darker border on hover */
+  transform: scale(1.08);
+  box-shadow: 8px 8px 6px rgba(82, 82, 82, 0.25);
 }
 
 .nav__close:hover i {
   transform: rotate(90deg);
-  color: #000; /* darker X */
 }
 
 .nav__close:active {
-  transform: scale(0.95);
-  box-shadow: 3px 3px 0px rgba(250, 240, 230, 0.6);
+  transform: scale(0.96);
+  box-shadow: 4px 4px 0px rgba(82, 82, 82, 0.4);
   border-color: #333; /* subtle active feedback */
 }
 
@@ -867,7 +866,7 @@ html[data-scroll="true"] #tip-scroll {
             50% { transform: translateX(-50%) translateY(-12px); }
             }
           .nav__close:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
             box-shadow: 4px 4px 0px rgba(82, 82, 82, 0.4);
           }
         </style>

@@ -1,0 +1,79 @@
+/* Shared palette and interaction style for every page in the site. */
+:root {
+  --site-ink: #525252;
+  --site-paper: #faf0e6;
+  --site-accent: #f6d4b1;
+  --site-button: #525252;
+  --site-button-text: #faf0e6;
+  --site-shadow: 6px 6px 0 rgba(82, 82, 82, 0.25);
+  --site-shadow-hover: 8px 8px 6px rgba(82, 82, 82, 0.25);
+  --site-shadow-active: 4px 4px 0 rgba(82, 82, 82, 0.4);
+  --site-motion: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+html,
+body {
+  background-color: var(--site-paper);
+}
+
+button,
+.site-button,
+.filter-btn,
+.btn,
+.back,
+.top-button,
+.nav__toggle,
+.nav__close,
+.contact-form button {
+  font-family: "chill", sans-serif;
+  color: var(--site-button-text);
+  background-color: var(--site-button);
+  border: 1px solid var(--site-accent);
+  border-radius: 4px;
+  box-shadow: var(--site-shadow);
+  cursor: pointer;
+  transition: var(--site-motion);
+}
+
+button:hover,
+.site-button:hover,
+.filter-btn:hover,
+.filter-btn.active,
+.btn:hover,
+.back:hover,
+.top-button:hover,
+.nav__toggle:hover,
+.nav__close:hover,
+.contact-form button:hover {
+  background-color: var(--site-ink);
+  color: var(--site-button-text);
+  transform: scale(1.08);
+  box-shadow: var(--site-shadow-hover);
+  z-index: 2;
+}
+
+button:active,
+.site-button:active,
+.filter-btn:active,
+.btn:active,
+.back:active,
+.top-button:active,
+.nav__toggle:active,
+.nav__close:active,
+.contact-form button:active {
+  transform: scale(0.96);
+  box-shadow: var(--site-shadow-active);
+}
+
+button:focus-visible,
+.site-button:focus-visible,
+.filter-btn:focus-visible,
+.btn:focus-visible,
+.back:focus-visible,
+.top-button:focus-visible,
+.nav__toggle:focus-visible,
+.nav__close:focus-visible,
+.contact-form button:focus-visible {
+  outline: 2px dashed var(--site-ink);
+  outline-offset: 4px;
+}

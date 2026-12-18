@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#faf0e6" />
+  <title>Writing Desk — Technical Blog</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <style>
+    @font-face { font-family: public-pixel; src: url("../fonts/public-pixel.woff"); }
+    @font-face { font-family: chill; src: url("../fonts/chill.woff"); }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #525252; font: 16px/1.55 chill, sans-serif; min-height: 100vh; }
+    .topbar { min-height: 68px; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px dashed #52525255; }
+    .brand { color: inherit; text-decoration: none; font: 15px public-pixel, monospace; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .site-button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 6px 14px; text-decoration: none; }
+    .connection { color: #777; font-size: .85rem; }
+    .layout { max-width: 1440px; margin: 0 auto; padding: 24px; }
+    .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 8px 0 22px; }
+    .eyebrow { margin: 0 0 5px; color: #777; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
+    h1 { margin: 0; font: clamp(1.5rem, 3vw, 2.2rem)/1.25 public-pixel, monospace; }
+    .page-heading p { margin: 6px 0 0; color: #777; }
+    .editor-grid { display: grid; grid-template-columns: minmax(300px, .9fr) minmax(340px, 1.1fr); gap: 22px; align-items: stretch; }
+    .panel { min-width: 0; background: #fffaf4; border: 1px solid #52525235; box-shadow: 5px 5px 0 #52525218; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px dashed #52525255; font: 12px public-pixel, monospace; text-transform: uppercase; letter-spacing: .05em; }
+    .fields { display: grid; gap: 12px; padding: 16px; }
+    label { display: grid; gap: 5px; color: #626262; font-size: .85rem; }
+    input, textarea { width: 100%; border: 1px solid #52525265; border-radius: 0; background: #fffdf9; color: #3e3e3e; padding: 10px 11px; font: 16px/1.5 chill, sans-serif; }
+    input:focus, textarea:focus { outline: 2px dashed #525252; outline-offset: 2px; }
+    input[readonly] { background: #f3e9df; }
+    #body { min-height: 350px; resize: vertical; font: 15px/1.55 Consolas, monospace; }
+    .field-hint { color: #777; font-size: .75rem; }
+    .format-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+    .format-toolbar button { min-width: 34px; min-height: 32px; padding: 3px 8px; font-size: .85rem; }
+    .tag-field { display: grid; gap: 9px; padding: 10px; border: 1px solid #52525265; background: #fffdf9; }
+    .tag-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-chip { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 4px 8px 4px 11px; border: 1px dashed #52525280; background: #f6d4b1; color: #525252; font-size: .85rem; }
+    .tag-chip span { overflow-wrap: anywhere; }
+    .tag-chip button { width: 22px; height: 22px; padding: 0; border: 0; background: transparent; color: #525252; box-shadow: none; font-size: 1rem; line-height: 1; }
+    .tag-chip button:hover { transform: scale(1.12); background: transparent; color: #222; box-shadow: none; }
+    .tag-field input { padding: 7px 8px; border: 0; border-top: 1px dashed #52525240; background: transparent; }
+    .tag-field input:focus { outline: none; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 0 16px 16px; }
+    .toolbar .site-button { font-size: .9rem; }
+    .publish-button { background: #525252; color: #faf0e6; }
+    .status { min-height: 24px; margin: 0 16px 14px; color: #777; font-size: .82rem; }
+    .preview { padding: 22px clamp(16px, 4vw, 40px); min-height: 510px; overflow-wrap: anywhere; }
+    .preview h1, .preview h2, .preview h3 { margin: 1.3em 0 .45em; font-family: public-pixel, monospace; }
+    .preview h1:first-child, .preview h2:first-child, .preview h3:first-child { margin-top: 0; }
+    .preview p { margin: 1em 0; }
+    .preview pre { padding: 13px; overflow-x: auto; background: #f3e9df; }
+    .preview code { font-family: Consolas, monospace; font-size: .9em; }
+    .preview img { max-width: 100%; }
+    .preview blockquote { margin: 1em 0; padding-left: 15px; border-left: 3px solid #f6d4b1; color: #666; }
+    .preview .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; }
+    .preview .tag { padding: 2px 8px; border: 1px dashed #52525270; background: #f6d4b1; font-size: .75rem; }
+    .saved-posts { margin-top: 22px; }
+    .saved-list { display: grid; gap: 8px; padding: 12px; }
+    .saved-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 10px; border: 1px dashed #52525250; }
+    .saved-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .saved-item button { flex: 0 0 auto; padding: 4px 10px; font-size: .82rem; }
+    .notice { margin: 0 0 16px; padding: 12px 14px; border-left: 3px solid #f6d4b1; background: #fffaf4; color: #626262; font-size: .86rem; }
+    @media (max-width: 850px) { .editor-grid { grid-template-columns: 1fr; } .preview { min-height: 280px; } }
+    @media (max-width: 560px) { .topbar { align-items: flex-start; flex-direction: column; } .top-actions { width: 100%; justify-content: space-between; } .layout { padding: 18px 14px; } .page-heading { align-items: flex-start; flex-direction: column; } }
+  </style>
+  <link rel="stylesheet" href="../site-theme.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Editor navigation">
+    <a class="brand" href="../index.html">AKASH.</a>
+    <div class="top-actions">
+      <span class="connection" id="connection-state">Website folder not connected</span>
+      <button class="site-button" id="connect-button" type="button">Connect blog folder</button>
+    </div>
+  </nav>
+  <main class="layout">
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow">Private authoring project · technical blog</p>
+        <h1>Writing desk</h1>
+        <p>Draft here, preview as you write, and publish finished articles to the website.</p>
+      </div>
+      <button class="site-button" id="new-button" type="button">＋ New article</button>
+    </header>
+    <p class="notice">Drafts are kept in this browser. Publishing writes the article and post list into your website’s <code>content/blog</code> folder. Push the finished files to GitHub when you’re ready for the site to show them.</p>
+    <div class="editor-grid">
+      <section class="panel" aria-label="Article editor">
+        <div class="panel-heading"><span>Write</span><span>Markdown</span></div>
+        <div class="fields">
+          <label>Title<input id="title" type="text" maxlength="120" placeholder="A clear title for the article" /></label>
+          <label>Summary<input id="summary" type="text" maxlength="220" placeholder="A short description for the blog list" /></label>
+          <label>URL slug<input id="slug" type="text" maxlength="90" placeholder="generated-from-title" /><span class="field-hint">Used in the article URL and filename.</span></label>
+          <label>Tags<div class="tag-field"><div class="tag-chips" id="tag-chips"></div><input id="tag-input" type="text" placeholder="Type a tag and press Enter" aria-label="Add a tag" /></div><span class="field-hint">Press Enter to add each tag.</span></label>
+          <label>Article
+            <div class="format-toolbar" role="toolbar" aria-label="Article formatting">
+              <button type="button" data-format="bold" aria-label="Bold" title="Bold"><strong>B</strong></button>
+              <button type="button" data-format="italic" aria-label="Italic" title="Italic"><em>I</em></button>
+              <button type="button" data-format="underline" aria-label="Underline" title="Underline"><u>U</u></button>
+              <button type="button" data-format="h2" aria-label="Heading" title="Heading">H2</button>
+              <button type="button" data-format="link" aria-label="Link" title="Link">↗</button>
+              <button type="button" data-format="ul" aria-label="Bulleted list" title="Bulleted list">• List</button>
+              <button type="button" data-format="ol" aria-label="Numbered list" title="Numbered list">1. List</button>
+              <button type="button" data-format="quote" aria-label="Quote" title="Quote">❝</button>
+              <button type="button" data-format="code" aria-label="Inline code" title="Inline code">&lt;/&gt;</button>
+              <button type="button" data-format="codeblock" aria-label="Code block" title="Code block">{ }</button>
+            </div>
+            <textarea id="body" spellcheck="true" placeholder="Start with what you were trying to do…"></textarea>
+          </label>
+        </div>
+        <div class="toolbar">
+          <button class="site-button" id="draft-button" type="button">Save draft</button>
+          <button class="site-button publish-button" id="publish-button" type="button">Publish to website</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+      <section class="panel" aria-label="Live article preview">
+        <div class="panel-heading"><span>Preview</span><span id="preview-date"></span></div>
+        <article class="preview" id="preview"><p>Your article preview will appear here.</p></article>
+      </section>
+    </div>
+    <section class="panel saved-posts" aria-label="Published articles">
+      <div class="panel-heading"><span>Published articles in the connected folder</span><span id="post-count">0</span></div>
+      <div class="saved-list" id="saved-list"><span class="field-hint">Connect the website folder to see published articles.</span></div>
+    </section>
+  </main>
+  <script>
+    const fields = ["title", "summary", "slug", "body"];
+    const draftKey = "akash-technical-blog-draft-v1";
+    let blogDirectory = null;
+    let indexData = { posts: [] };
+    let currentTags = [];
+    let slugWasEdited = false;
+    let titleBeforeEdit = "";
+
+    const byId = id => document.getElementById(id);
+    const getForm = () => ({ ...Object.fromEntries(fields.map(id => [id, byId(id).value])), tags: [...currentTags] });
+    const slugify = value => value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90);
+    const today = () => new Date().toISOString().slice(0, 10);
+    const setStatus = message => { byId("status").textContent = message; };
+
+    function updatePreview() {
+      const title = byId("title").value.trim();
+      const body = byId("body").value.trim();
+      const tags = currentTags;
+      byId("preview-date").textContent = today();
+      byId("preview").innerHTML = `${title ? `<h1>${DOMPurify.sanitize(title)}</h1>` : ""}${tags.length ? `<div class="tags">${tags.map(tag => `<span class="tag">${DOMPurify.sanitize(tag)}</span>`).join("")}</div>` : ""}${body ? DOMPurify.sanitize(marked.parse(body)) : "<p>Your article preview will appear here.</p>"}`;
+    }
+
+    function formIsReady() {
+      const data = getForm();
+      if (!data.title.trim()) { setStatus("Add a title before saving."); byId("title").focus(); return false; }
+      if (!data.slug.trim()) { setStatus("Add a URL slug before saving."); byId("slug").focus(); return false; }
+      if (!data.body.trim()) { setStatus("Add some article text before saving."); byId("body").focus(); return false; }
+      return true;
+    }
+
+    function saveDraft() {
+      const data = getForm();
+      if (!data.title.trim() && !data.body.trim()) { setStatus("Write something first, then save your draft."); return; }
+      localStorage.setItem(draftKey, JSON.stringify(data));
+      setStatus("Draft saved in this browser. It has not been published.");
+    }
+
+    function loadDraft() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(draftKey) || "null");
+        if (!draft) return;
+        fields.forEach(id => { if (draft[id]) byId(id).value = draft[id]; });
+        setTags(Array.isArray(draft.tags) ? draft.tags : (draft.tags || "").split(",").map(tag => tag.trim()).filter(Boolean));
+        slugWasEdited = Boolean(draft.slug);
+        titleBeforeEdit = draft.title || "";
+      } catch { localStorage.removeItem(draftKey); }
+    }
+
+    function setTags(tags) {
+      currentTags = tags.map(tag => String(tag).trim()).filter(Boolean);
+      renderTags();
+    }
+
+    function renderTags() {
+      const container = byId("tag-chips");
+      container.innerHTML = currentTags.map((tag, index) => `<span class="tag-chip"><span>${DOMPurify.sanitize(tag)}</span><button type="button" aria-label="Remove ${DOMPurify.sanitize(tag)} tag" data-remove-tag="${index}">×</button></span>`).join("");
+      container.querySelectorAll("[data-remove-tag]").forEach(button => button.addEventListener("click", () => {
+        currentTags.splice(Number(button.dataset.removeTag), 1);
+        renderTags();
+        updatePreview();
+      }));
+    }
+
+    function addTag() {
+      const input = byId("tag-input");
+      const tag = input.value.trim().replace(/,$/, "");
+      if (!tag) return;
+      if (!currentTags.some(item => item.toLocaleLowerCase() === tag.toLocaleLowerCase())) currentTags.push(tag);
+      input.value = "";
+      renderTags();
+      updatePreview();
+    }
+
+    function applyFormat(format) {
+      const editor = byId("body");
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const selected = editor.value.slice(start, end);
+      let before = "";
+      let after = "";
+      let replacement = selected;
+
+      if (format === "bold") { before = "**"; after = "**"; replacement ||= "bold text"; }
+      if (format === "italic") { before = "*"; after = "*"; replacement ||= "italic text"; }
+      if (format === "underline") { before = "<u>"; after = "</u>"; replacement ||= "underlined text"; }
+      if (format === "code") { before = "`"; after = "`"; replacement ||= "code"; }
+      if (format === "link") { before = "["; after = "](https://)"; replacement ||= "link text"; }
+      if (format === "h2") { before = "## "; replacement ||= "Heading"; }
+      if (format === "quote") { replacement = (selected || "Quoted text").split("\n").map(line => `> ${line}`).join("\n"); }
+      if (format === "ul" || format === "ol") {
+        replacement = (selected || "List item").split("\n").map((line, index) => `${format === "ul" ? "-" : `${index + 1}.`} ${line}`).join("\n");
+      }
+      if (format === "codeblock") {
+        before = "```\n";
+        after = "\n```";
+        replacement ||= "code";
+      }
+
+      const text = `${before}${replacement}${after}`;
+      editor.setRangeText(text, start, end, "select");
+      editor.focus();
+      editor.setSelectionRange(start + before.length, start + before.length + replacement.length);
+      updatePreview();
+    }
+
+    async function connectFolder() {
+      if (!window.showDirectoryPicker) {
+        setStatus("Folder access needs a recent Chrome or Edge browser. Open this editor from localhost, not as a file.");
+        return;
+      }
+      try {
+        blogDirectory = await window.showDirectoryPicker({ id: "akash-blog-content", mode: "readwrite" });
+        const indexHandle = await blogDirectory.getFileHandle("posts.json", { create: true });
+        const indexFile = await indexHandle.getFile();
+        const text = await indexFile.text();
+        indexData = text.trim() ? JSON.parse(text) : { posts: [] };
+        if (!Array.isArray(indexData.posts)) indexData.posts = [];
+        byId("connection-state").textContent = "Website blog folder connected";
+        byId("connect-button").textContent = "Reconnect folder";
+        setStatus("Connected. Select a published post below to edit it, or start a new article.");
+        renderPublishedPosts();
+      } catch (error) {
+        if (error.name !== "AbortError") setStatus("Could not read that folder. Select the website’s content/blog folder.");
+      }
+    }
+
+    function renderPublishedPosts() {
+      const list = byId("saved-list");
+      const posts = [...indexData.posts].sort((a, b) => b.date.localeCompare(a.date));
+      byId("post-count").textContent = String(posts.length);
+      if (!posts.length) {
+        list.innerHTML = '<span class="field-hint">No published articles yet. Your first one can start here.</span>';
+        return;
+      }
+      list.innerHTML = posts.map(post => `<div class="saved-item"><span class="saved-title">${DOMPurify.sanitize(post.title)} <span class="field-hint">· ${DOMPurify.sanitize(post.date)}</span></span><button type="button" data-edit-slug="${DOMPurify.sanitize(post.slug)}">Edit</button></div>`).join("");
+      list.querySelectorAll("[data-edit-slug]").forEach(button => button.addEventListener("click", () => loadPublishedPost(button.dataset.editSlug)));
+    }
+
+    async function loadPublishedPost(slug) {
+      if (!blogDirectory) return;
+      const post = indexData.posts.find(item => item.slug === slug);
+      if (!post) return;
+      try {
+        const handle = await blogDirectory.getFileHandle(`${slug}.json`);
+        const file = await handle.getFile();
+        byId("title").value = post.title || "";
+        byId("summary").value = post.summary || "";
+        byId("slug").value = post.slug || "";
+        setTags(post.tags || []);
+        const { body } = JSON.parse(await file.text());
+        byId("body").value = body;
+        slugWasEdited = true;
+        titleBeforeEdit = post.title || "";
+        byId("slug").dataset.loadedSlug = post.slug;
+        updatePreview();
+        setStatus(`Editing “${post.title}”. Publishing will update the existing article.`);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch { setStatus("The article file could not be opened from the connected folder."); }
+    }
+
+    async function writeFile(directory, name, content) {
+      const handle = await directory.getFileHandle(name, { create: true });
+      const writable = await handle.createWritable();
+      await writable.write(content);
+      await writable.close();
+    }
+
+    async function publishPost() {
+      if (!formIsReady()) return;
+      if (!blogDirectory) { setStatus("Connect your website’s content/blog folder before publishing."); return; }
+      const data = getForm();
+      const slug = slugify(data.slug);
+      if (!slug) { setStatus("Use a URL slug with at least one letter or number."); return; }
+      data.slug = slug;
+      const oldSlug = byId("slug").dataset.loadedSlug;
+      const duplicate = indexData.posts.find(post => post.slug === slug);
+      if (duplicate && slug !== oldSlug && !confirm(`“${duplicate.title}” already uses this slug. Replace that article?`)) return;
+      const record = { slug, title: data.title.trim(), summary: data.summary.trim(), date: duplicate?.date || today(), tags: data.tags };
+      const posts = [...indexData.posts.filter(post => post.slug !== slug && post.slug !== oldSlug), record].sort((a, b) => b.date.localeCompare(a.date));
+      try {
+        if (oldSlug && oldSlug !== slug) await blogDirectory.removeEntry(`${oldSlug}.json`).catch(() => {});
+        await writeFile(blogDirectory, `${slug}.json`, JSON.stringify({ body: data.body.trim() }, null, 2) + "\n");
+        await writeFile(blogDirectory, "posts.json", JSON.stringify({ posts }, null, 2) + "\n");
+        indexData = { posts };
+        delete byId("slug").dataset.loadedSlug;
+        localStorage.removeItem(draftKey);
+        renderPublishedPosts();
+        setStatus(`Published “${record.title}” to content/blog. Push the website changes to GitHub when ready.`);
+      } catch (error) {
+        setStatus("Could not write the article. Reconnect the blog folder and try again.");
+      }
+    }
+
+    function newArticle() {
+      fields.forEach(id => { byId(id).value = ""; });
+      setTags([]);
+      slugWasEdited = false;
+      titleBeforeEdit = "";
+      delete byId("slug").dataset.loadedSlug;
+      updatePreview();
+      setStatus("New article ready.");
+      byId("title").focus();
+    }
+
+    byId("connect-button").addEventListener("click", connectFolder);
+    byId("new-button").addEventListener("click", newArticle);
+    byId("draft-button").addEventListener("click", saveDraft);
+    byId("publish-button").addEventListener("click", publishPost);
+    document.querySelectorAll("[data-format]").forEach(button => button.addEventListener("click", () => applyFormat(button.dataset.format)));
+    byId("tag-input").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === ",") { event.preventDefault(); addTag(); }
+      if (event.key === "Backspace" && !event.currentTarget.value && currentTags.length) {
+        currentTags.pop(); renderTags(); updatePreview();
+      }
+    });
+    fields.forEach(id => byId(id).addEventListener("input", updatePreview));
+    byId("title").addEventListener("input", () => {
+      if (!slugWasEdited || byId("slug").value === slugify(titleBeforeEdit)) byId("slug").value = slugify(byId("title").value);
+      titleBeforeEdit = byId("title").value;
+    });
+    byId("slug").addEventListener("input", () => { slugWasEdited = Boolean(byId("slug").value); });
+    loadDraft();
+    updatePreview();
+  </script>
+</body>
+</html>

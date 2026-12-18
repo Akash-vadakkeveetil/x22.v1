@@ -15,7 +15,7 @@ body {
   height: 100vh;
   /* above things added later during time of loader */
   overflow-x: hidden;  /* prevents the horizontal scorlling  */
-  background-color: #f6d4b1;
+  background-color: #faf0e6;
   font-family: "chill", sans-serif;
   font-size: 18px;
   -webkit-text-size-adjust: 100%; /* to keep fontsize constant across all devices webs */

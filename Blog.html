@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Polished technical articles by Akash Vadakkeveetil." />
+  <title>Technical Blog — Akash Vadakkeveetil</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <style>
+    @font-face { font-family: public-pixel; src: url("fonts/public-pixel.woff"); }
+    @font-face { font-family: chill; src: url("fonts/chill.woff"); }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #525252; font: 18px/1.6 chill, sans-serif; }
+    .topbar { max-width: 980px; margin: auto; padding: 24px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { color: inherit; font: 16px public-pixel, monospace; text-decoration: none; }
+    .site-button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; text-decoration: none; }
+    main { max-width: 760px; margin: 70px auto 100px; padding: 0 22px; }
+    .eyebrow { margin: 0 0 12px; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; }
+    h1 { margin: 0; font: clamp(2rem, 6vw, 3.2rem)/1.2 public-pixel, monospace; }
+    .intro { margin: 18px 0 38px; font-size: 1.1rem; }
+    .post-list { display: grid; gap: 18px; }
+    .post-card, .empty { padding: 24px; background: #fffaf4; border: 1px dashed #52525280; box-shadow: 6px 6px 0 #52525220; }
+    .post-card time, .post-date { display: block; color: #777; font-size: .8rem; }
+    .post-card h2 { margin: 7px 0; font: 1.15rem public-pixel, monospace; }
+    .post-card h2 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .post-card p { margin: 8px 0 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .tag { padding: 2px 8px; border: 1px dashed #52525270; font-size: .75rem; }
+    .article-body { margin-top: 28px; }
+    .article-body p { margin: 1em 0; }
+    .article-body h2, .article-body h3 { margin: 1.6em 0 .5em; font-family: public-pixel, monospace; }
+    .article-body pre { overflow-x: auto; padding: 14px; background: #f3e9df; }
+    .article-body code { font-family: Consolas, monospace; font-size: .9em; }
+    .article-body img { max-width: 100%; }
+    .empty p { margin: 0; }
+    .empty p + p { margin-top: 10px; }
+    .return { margin-top: 26px; }
+    @media (max-width: 600px) { main { margin-top: 42px; } }
+  </style>
+  <link rel="stylesheet" href="site-theme.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Page navigation">
+    <a class="brand" href="index.html">AKASH.</a>
+    <a class="site-button" href="blogs-hub.html">← All blogs</a>
+  </nav>
+  <main>
+    <p class="eyebrow">Polished articles</p>
+    <h1 id="page-title">Technical blog</h1>
+    <p class="intro" id="page-intro">Complete write-ups about the things I build and the ideas I learn along the way.</p>
+    <div id="posts" class="post-list" aria-live="polite"><p class="empty">Loading articles…</p></div>
+    <p class="return" id="return-link" hidden><a href="Blog.html">← All articles</a></p>
+  </main>
+  <script>
+    const postIndexPath = "content/blog/posts.json";
+    const params = new URLSearchParams(location.search);
+    const requestedSlug = params.get("post");
+
+    function renderTags(tags = []) {
+      return tags.map(tag => `<span class="tag">${DOMPurify.sanitize(tag)}</span>`).join("");
+    }
+
+    async function loadPosts() {
+      const container = document.getElementById("posts");
+      try {
+        const response = await fetch(postIndexPath, { cache: "no-store" });
+        if (!response.ok) throw new Error("Post index unavailable");
+        const { posts = [] } = await response.json();
+        posts.sort((a, b) => b.date.localeCompare(a.date));
+
+        if (requestedSlug) {
+          const post = posts.find(item => item.slug === requestedSlug);
+          if (!post) {
+            container.innerHTML = '<section class="empty"><p><strong>Article not found.</strong></p><p>It may have moved or is not published yet.</p></section>';
+            document.getElementById("return-link").hidden = false;
+            return;
+          }
+          document.title = `${post.title} — Technical Blog`;
+          document.getElementById("page-title").textContent = post.title;
+          document.getElementById("page-intro").textContent = post.summary || "";
+          document.getElementById("page-intro").className = "post-date";
+          document.getElementById("return-link").hidden = false;
+          const articleResponse = await fetch(`content/blog/${encodeURIComponent(post.slug)}.json`);
+          if (!articleResponse.ok) throw new Error("Article unavailable");
+          const { body: markdown } = await articleResponse.json();
+          container.innerHTML = `<time class="post-date">${DOMPurify.sanitize(post.date)}</time><div class="tags">${renderTags(post.tags)}</div><div class="article-body">${DOMPurify.sanitize(marked.parse(markdown))}</div>`;
+          return;
+        }
+
+        if (!posts.length) {
+          container.innerHTML = '<section class="empty"><p><strong>No articles published yet.</strong></p><p>When a finished article is ready, it’ll show up here. Until then, you can follow the work in progress on <a href="YappBlog.html">Yapblog</a>.</p></section>';
+          return;
+        }
+
+        container.innerHTML = posts.map(post => `<article class="post-card"><time>${DOMPurify.sanitize(post.date)}</time><h2><a href="Blog.html?post=${encodeURIComponent(post.slug)}">${DOMPurify.sanitize(post.title)}</a></h2><p>${DOMPurify.sanitize(post.summary || "")}</p><div class="tags">${renderTags(post.tags)}</div></article>`).join("");
+      } catch (error) {
+        container.innerHTML = '<section class="empty"><p><strong>Articles couldn’t be loaded.</strong></p><p>Please try again in a moment.</p></section>';
+      }
+    }
+
+    loadPosts();
+  </script>
+</body>
+</html>

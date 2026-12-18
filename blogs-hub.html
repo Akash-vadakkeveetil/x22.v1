@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Choose between polished technical articles and raw project notes from Akash Vadakkeveetil." />
+  <title>Blogs — Akash Vadakkeveetil</title>
+  <style>
+    @font-face { font-family: public-pixel; src: url("fonts/public-pixel.woff"); }
+    @font-face { font-family: chill; src: url("fonts/chill.woff"); }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #525252; font: 18px/1.6 chill, sans-serif; }
+    .topbar { max-width: 980px; margin: auto; padding: 24px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { color: inherit; font: 16px public-pixel, monospace; text-decoration: none; }
+    .site-button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; text-decoration: none; }
+    main { max-width: 920px; margin: 70px auto 100px; padding: 0 22px; }
+    .eyebrow { margin: 0 0 12px; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; }
+    h1 { margin: 0; font: clamp(2.2rem, 7vw, 3.5rem)/1.2 public-pixel, monospace; }
+    .intro { max-width: 620px; margin: 18px 0 42px; font-size: 1.1rem; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .choice { display: flex; min-height: 280px; flex-direction: column; align-items: flex-start; padding: 26px; background: #fffaf4; border: 1px dashed #52525280; box-shadow: 6px 6px 0 #52525220; }
+    .choice-label { margin: 0 0 12px; color: #777; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; }
+    h2 { margin: 0; font: 1.35rem public-pixel, monospace; }
+    .choice p { flex: 1; margin: 14px 0 24px; }
+    @media (max-width: 650px) { main { margin-top: 42px; } .choices { grid-template-columns: 1fr; } .choice { min-height: 240px; } }
+  </style>
+  <link rel="stylesheet" href="site-theme.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Page navigation">
+    <a class="brand" href="index.html">AKASH.</a>
+    <a class="site-button" href="index.html">← Home</a>
+  </nav>
+  <main>
+    <p class="eyebrow">Two ways into the work</p>
+    <h1>Blogs</h1>
+    <p class="intro">Sometimes I want to share the finished understanding. Sometimes I want to keep the messy middle, too. Pick whichever sounds good.</p>
+    <div class="choices">
+      <article class="choice">
+        <p class="choice-label">Finished thoughts</p>
+        <h2>Technical blog</h2>
+        <p>Polished articles with the full explanation: what I built, what I learned, and how the pieces fit together.</p>
+        <a class="site-button" href="Blog.html">Read the blog <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="choice">
+        <p class="choice-label">Thinking out loud</p>
+        <h2>Yapblog</h2>
+        <p>Project notes from along the way: decisions, false starts, small wins, and whatever I’m figuring out.</p>
+        <a class="site-button" href="YappBlog.html">Read Yapblog <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
